@@ -60,6 +60,17 @@ function nextStep() {
 }
 function previousStep() { if (step > 0) { saveCurrent(); step--; renderQuestion(); } }
 function showSuccess() {
+  const endpoint = 'https://script.google.com/macros/s/AKfycbygXibJ0EazhG3wasEamkkCbuT03TsAINr3KIqRJsXgiev8KktDXlNmlWPmAMHKINopWA/exec';
+
+  fetch(endpoint, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: {
+      'Content-Type': 'text/plain;charset=utf-8'
+    },
+    body: JSON.stringify(answers)
+  });
+
   document.getElementById('form').classList.remove('active');
   document.getElementById('success').classList.add('active');
 }
