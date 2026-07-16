@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Erica & Marco | RSVP</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <section id="welcome" class="screen active">
+      <div class="hero-image"></div>
+      <div class="welcome-content">
+        <p class="names">Erica & Marco</p>
+        <h1>RSVP</h1>
+        <p class="subtitle">CONFERMA LA TUA PRESENZA</p>
+        <p class="intro">Saremo felici di condividere con te uno dei giorni più belli della nostra vita.</p>
+        <p class="deadline">Ti chiediamo gentilmente di confermare entro il <strong>31 agosto 2026</strong>.</p>
+        <div class="countdown" id="countdown"></div>
+        <button class="primary" onclick="startForm()">INIZIA <span>→</span></button>
+      </div>
+    </section>
+
+    <section id="form" class="screen">
+      <div class="progress"><span id="progressBar"></span></div>
+      <p class="step" id="stepLabel"></p>
+
+      <div class="card">
+        <div id="questionArea"></div>
+        <div class="actions">
+          <button class="secondary" id="backBtn" onclick="previousStep()">←</button>
+          <button class="primary" id="nextBtn" onclick="nextStep()">AVANTI <span>→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="success" class="screen">
+      <div class="success-card">
+        <div class="heart">♡</div>
+        <h2>Grazie!</h2>
+        <p>La tua risposta è stata registrata con successo.</p>
+        <p>Non vediamo l'ora di festeggiare insieme a te. 🤍</p>
+        <p class="location">📍 Cà Bevilacqua · Bertinoro</p>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
