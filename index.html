@@ -1,49 +1,214 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="it">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Erica & Marco | RSVP</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Titoli -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Testo -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <main class="app">
-    <section id="welcome" class="screen active">
-      <div class="hero-image"></div>
-      <div class="welcome-content">
-        <p class="names">Erica & Marco</p>
-        <h1>RSVP</h1>
-        <p class="subtitle">CONFERMA LA TUA PRESENZA</p>
-        <p class="intro">Saremo felici di condividere con te uno dei giorni più belli della nostra vita.</p>
-        <p class="deadline">Ti chiediamo gentilmente di confermare entro il <strong>31 agosto 2026</strong>.</p>
-        <div class="countdown" id="countdown"></div>
-        <button class="primary" onclick="startForm()">INIZIA <span>→</span></button>
-      </div>
-    </section>
 
-    <section id="form" class="screen">
-      <div class="progress"><span id="progressBar"></span></div>
-      <p class="step" id="stepLabel"></p>
+<div class="background"></div>
 
-      <div class="card">
-        <div id="questionArea"></div>
-        <div class="actions">
-          <button class="secondary" id="backBtn" onclick="previousStep()">←</button>
-          <button class="primary" id="nextBtn" onclick="nextStep()">AVANTI <span>→</span></button>
-        </div>
-      </div>
-    </section>
+<div class="overlay"></div>
 
-    <section id="success" class="screen">
-      <div class="success-card">
-        <div class="heart">♡</div>
-        <h2>Grazie!</h2>
-        <p>La tua risposta è stata registrata con successo.</p>
-        <p>Non vediamo l'ora di festeggiare insieme a te. 🤍</p>
-        <p class="location">📍 Cà Bevilacqua · Bertinoro</p>
-      </div>
-    </section>
-  </main>
-  <script src="script.js"></script>
+<div class="container">
+
+<!-- HOME -->
+
+<section class="screen active" id="home">
+
+<div class="card">
+
+<h1 class="couple">
+Erica & Marco
+</h1>
+
+<h2>RSVP</h2>
+
+<p class="subtitle">
+Conferma la tua presenza
+</p>
+
+<p class="description">
+Ti chiediamo gentilmente di confermare la tua presenza entro il <strong>31 agosto 2026</strong>.
+</p>
+
+<div id="countdown"></div>
+
+<button class="btn" onclick="nextScreen()">
+Inizia
+</button>
+
+</div>
+
+</section>
+
+<!-- DOMANDA 1 -->
+
+<section class="screen">
+
+<div class="progress">
+<div class="bar" style="width:25%"></div>
+</div>
+
+<div class="card">
+
+<h3>Cognome e Nome</h3>
+
+<input
+type="text"
+placeholder="Inserisci nome e cognome"
+id="nome">
+
+<button class="btn" onclick="nextScreen()">
+Continua
+</button>
+
+</div>
+
+</section>
+
+<!-- DOMANDA 2 -->
+
+<section class="screen">
+
+<div class="progress">
+<div class="bar" style="width:50%"></div>
+</div>
+
+<div class="card">
+
+<h3>Ci sarai?</h3>
+
+<label class="choice">
+<input type="radio" name="presenza">
+Con immenso piacere, sì 🤍
+</label>
+
+<label class="choice">
+<input type="radio" name="presenza">
+Purtroppo non potrò essere presente
+</label>
+
+<button class="btn" onclick="nextScreen()">
+Continua
+</button>
+
+</div>
+
+</section>
+
+<!-- DOMANDA 3 -->
+
+<section class="screen">
+
+<div class="progress">
+<div class="bar" style="width:75%"></div>
+</div>
+
+<div class="card">
+
+<h3>Esigenze alimentari</h3>
+
+<label><input type="checkbox"> Nessuna esigenza alimentare</label>
+<label><input type="checkbox"> Senza glutine</label>
+<label><input type="checkbox"> Senza lattosio</label>
+<label><input type="checkbox"> Senza pesce</label>
+<label><input type="checkbox"> Senza frutta secca</label>
+<label><input type="checkbox"> Vegetariano</label>
+<label><input type="checkbox"> Vegano</label>
+
+<label><input id="altroCheck" type="checkbox"> Altro</label>
+
+<textarea
+id="altro"
+placeholder="Specifica qui..."
+style="display:none;"></textarea>
+
+<button class="btn" onclick="nextScreen()">
+Continua
+</button>
+
+</div>
+
+</section>
+
+<!-- DOMANDA 4 -->
+
+<section class="screen">
+
+<div class="progress">
+<div class="bar" style="width:100%"></div>
+</div>
+
+<div class="card">
+
+<h3>Note o domande per gli sposi</h3>
+
+<textarea
+placeholder="Scrivi qui..."></textarea>
+
+<button class="btn" onclick="showFinal()">
+Invia
+</button>
+
+</div>
+
+</section>
+
+<!-- FINALE -->
+
+<section class="screen" id="final">
+
+<div class="final-screen">
+
+<img
+src="images/zebre-final.webp"
+class="zebre"
+alt="Due zebre">
+
+<h2>Grazie!</h2>
+
+<p>
+
+La tua risposta è stata registrata con successo.
+
+<br><br>
+
+<strong>
+Non vediamo l'ora di vivere questo giorno insieme a te.
+</strong>
+
+</p>
+
+<p class="firma">
+❤️ Erica & Marco
+</p>
+
+<button class="btn" onclick="location.reload()">
+Torna all'inizio
+</button>
+
+</div>
+
+</section>
+
+</div>
+
+<script src="script.js"></script>
+
 </body>
 </html>
