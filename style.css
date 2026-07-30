@@ -1,171 +1,144 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@400;500;600&display=swap');
-
-:root {
-  --cream: #f5f0e8;
-  --paper: #fbf8f3;
-  --brown: #5d4636;
-  --terracotta: #b97855;
-  --line: #d8c5b5;
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: var(--cream);
-  color: var(--brown);
-  font-family: Montserrat, sans-serif;
+body{
+    font-family:'Montserrat',sans-serif;
+    background:#f5f1e8;
+    overflow-x:hidden;
+    color:#3f4036;
 }
-.app { min-height: 100vh; }
-.screen {
-  display: none;
-  min-height: 100vh;
-  animation: fade .45s ease;
-}
-.screen.active { display: flex; }
-@keyframes fade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 
-#welcome {
-  flex-direction: column;
-  justify-content: flex-end;
-  position: relative;
-  overflow: hidden;
-  background: var(--cream);
+.background{
+    position:fixed;
+    inset:0;
+    background:url("images/sfondo-savana.webp") center center/cover no-repeat;
+    z-index:-2;
 }
-.hero-image {
-  position: absolute;
-  inset: 0 0 45% 0;
-  background-image: linear-gradient(to bottom, rgba(245,240,232,.05), rgba(245,240,232,.2)), url('giraffe-cover.jpeg');
-  background-size: cover;
-  background-position: center 42%;
-}
-.welcome-content {
-  position: relative;
-  z-index: 1;
-  background: linear-gradient(to bottom, rgba(245,240,232,0), var(--cream) 13%);
-  padding: 42px 28px 34px;
-  text-align: center;
-}
-.names {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 30px;
-  margin: 0 0 4px;
-}
-h1 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 76px;
-  letter-spacing: 8px;
-  margin: 0;
-  font-weight: 500;
-}
-.subtitle {
-  letter-spacing: 3px;
-  font-size: 13px;
-  margin: 0 0 22px;
-}
-.intro, .deadline {
-  max-width: 420px;
-  margin: 10px auto;
-  line-height: 1.7;
-  font-size: 14px;
-}
-.countdown {
-  display: flex;
-  justify-content: center;
-  gap: 18px;
-  margin: 24px 0;
-}
-.time { min-width: 62px; }
-.time strong { display: block; font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 500; }
-.time small { font-size: 9px; letter-spacing: 1px; }
 
-button {
-  border: 0;
-  cursor: pointer;
-  font-family: Montserrat, sans-serif;
+.overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(245,241,232,.55);
+    z-index:-1;
 }
-.primary {
-  background: var(--terracotta);
-  color: white;
-  padding: 16px 28px;
-  border-radius: 6px;
-  letter-spacing: 1.5px;
-  font-size: 12px;
-  min-width: 190px;
-}
-.primary span { margin-left: 18px; font-size: 18px; }
-#form {
-  flex-direction: column;
-  align-items: center;
-  padding: 42px 20px;
-}
-.progress {
-  width: min(520px, 100%);
-  height: 4px;
-  background: #ded4c9;
-  border-radius: 10px;
-  overflow: hidden;
-}
-.progress span {
-  display: block;
-  height: 100%;
-  width: 25%;
-  background: var(--terracotta);
-  transition: width .4s ease;
-}
-.step {
-  font-size: 11px;
-  letter-spacing: 2px;
-  margin: 16px 0 24px;
-}
-.card, .success-card {
-  width: min(520px, 100%);
-  background: var(--paper);
-  border-radius: 20px;
-  padding: 36px 28px;
-  box-shadow: 0 10px 35px rgba(80,60,40,.08);
-  text-align: center;
-}
-.card { min-height: 420px; display: flex; flex-direction: column; justify-content: space-between; }
-.question-title, h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 500;
-  font-size: 38px;
-  margin: 12px 0 28px;
-}
-input[type="text"] {
-  width: 100%;
-  padding: 16px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: transparent;
-  font-size: 15px;
-  outline: none;
-}
-.option {
-  display: block;
-  text-align: left;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 16px;
-  margin: 12px 0;
-  cursor: pointer;
-}
-.option input { margin-right: 10px; accent-color: var(--terracotta); }
-.actions { display: flex; justify-content: center; gap: 12px; margin-top: 25px; }
-.secondary {
-  background: transparent;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  width: 52px;
-  color: var(--brown);
-}
-.success-card { margin: auto; }
-.heart { font-size: 50px; color: var(--terracotta); }
-.location { margin-top: 28px; font-size: 13px; }
 
-@media (min-width: 700px) {
-  #welcome { flex-direction: row; align-items: stretch; justify-content: center; }
-  .hero-image { position: relative; inset: auto; width: 50%; min-height: 100vh; background-position: center; }
-  .welcome-content { width: 50%; display: flex; flex-direction: column; justify-content: center; padding: 60px; }
+.container{
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+}
+
+.screen{
+    display:none;
+    width:100%;
+    max-width:520px;
+}
+
+.screen.active{
+    display:block;
+}
+
+.card{
+    background:white;
+    border-radius:28px;
+    padding:40px 32px;
+    box-shadow:0 15px 40px rgba(0,0,0,.12);
+}
+
+.couple{
+    font-family:'Cormorant Garamond',serif;
+    font-size:52px;
+    text-align:center;
+    margin-bottom:10px;
+}
+
+h2,h3{
+    text-align:center;
+    margin-bottom:18px;
+}
+
+.subtitle{
+    text-align:center;
+    margin-bottom:15px;
+}
+
+.description{
+    text-align:center;
+    line-height:1.6;
+    margin-bottom:30px;
+}
+
+#countdown{
+    text-align:center;
+    font-size:24px;
+    margin-bottom:30px;
+    color:#6b7750;
+}
+
+input[type=text],
+textarea{
+    width:100%;
+    padding:14px;
+    border:1px solid #ddd;
+    border-radius:12px;
+    margin-top:15px;
+    margin-bottom:20px;
+    font-size:16px;
+}
+
+.choice,
+label{
+    display:block;
+    margin:14px 0;
+}
+
+.btn{
+    width:100%;
+    border:none;
+    border-radius:50px;
+    padding:16px;
+    cursor:pointer;
+    background:#6f7f4d;
+    color:white;
+    font-size:17px;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:#59663d;
+}
+
+.progress{
+    width:100%;
+    height:8px;
+    background:#ddd;
+    border-radius:10px;
+    margin-bottom:25px;
+}
+
+.bar{
+    height:100%;
+    background:#6f7f4d;
+    border-radius:10px;
+}
+
+.final-screen{
+    text-align:center;
+}
+
+.zebre{
+    width:240px;
+    margin-bottom:30px;
+}
+
+.firma{
+    margin:30px 0;
+    font-family:'Cormorant Garamond',serif;
+    font-size:28px;
 }
