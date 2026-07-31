@@ -1,5 +1,6 @@
 const screens = document.querySelectorAll(".screen");
 let current = 0;
+const WEBAPP_URL = "https://script.google.com/macros/s/AKfycbygXibJ0EazhG3wasEamkkCbuT03TsAINr3KIqRJsXgiev8KktDXlNmlWPmAMHKINopWA/exec";
 
 function showScreen(index) {
     screens.forEach((screen, i) => {
@@ -14,9 +15,47 @@ function nextScreen() {
     }
 }
 
-function showFinal() {
-    // Qui più avanti aggiungeremo l'invio al Google Apps Script
-    showScreen(screens.length - 1);
+async function showFinal() {
+
+    const nome = document.getElementById("nome").value;
+    const presenza = document.querySelector('input[name="presenza"]:checked')?.parentNode.innerText || "";
+
+    let esigenze = [];
+
+    document.querySelectorAll('input[type="checkbox"]:checked').forEach(el => {
+        esigenze.push(el.parentNode.innerText.trim());
+    });
+
+    const altro = document.getElementById("altro").value;
+
+    const note = document.querySelectorAll("textarea")[1].value;
+
+    try{
+
+        await fetch(WEBAPP_URL,{
+
+            method:"POST",
+
+            body:JSON.stringify({
+
+                nome,
+                presenza,
+                esigenze:esigenze.join(", "),
+                altro,
+                note
+
+            })
+
+        });
+
+    }catch(e){
+
+        console.log(e);
+
+    }
+
+    showScreen(screens.length-1);
+
 }
 
 // Campo "Altro"
